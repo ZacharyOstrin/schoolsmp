@@ -3,182 +3,502 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SchoolSMP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SchoolSMP | Minecraft Survival</title>
+
 <style>
-* { box-sizing: border-box; }
+:root {
+  --green: #55dd88;
+  --dark: #101820;
+  --panel: #1c2a35;
+  --muted: #aab8b1;
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  color: white;
   background:
-    linear-gradient(#101820dd, #101820),
-    url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e");
-  background-size: cover;
-  background-position: center;
-  min-height: 100vh;
+    radial-gradient(circle at top, #254332 0%, transparent 45%),
+    var(--dark);
+  color: white;
 }
 
 header {
-  padding: 22px 8%;
-  background: #101820dd;
-  border-bottom: 2px solid #55dd88;
+  background: #101820ee;
+  border-bottom: 2px solid var(--green);
+  padding: 18px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .logo {
-  color: #55dd88;
-  font-size: 24px;
+  color: var(--green);
+  font-size: 25px;
   font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin-left: 20px;
+  font-size: 14px;
 }
 
-main {
+nav a:hover {
+  color: var(--green);
+}
+
+.hero {
   text-align: center;
-  padding: 90px 20px;
+  padding: 100px 20px 75px;
 }
 
-h1 {
-  font-size: clamp(42px, 8vw, 76px);
-  margin-bottom: 10px;
-  text-shadow: 3px 3px #000;
+.hero h1 {
+  font-size: clamp(48px, 9vw, 85px);
+  margin: 0;
+  text-shadow: 4px 4px #000;
 }
 
-.subtitle {
-  color: #cbd5d1;
+.hero h1 span {
+  color: var(--green);
+}
+
+.hero p {
+  color: #c2d0c8;
   font-size: 19px;
 }
 
+.tag {
+  display: inline-block;
+  background: #254332;
+  color: var(--green);
+  padding: 9px 17px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+
+.section-description {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
 .panel {
-  background: #1d2b36ee;
-  border: 1px solid #55dd88;
-  border-radius: 14px;
-  padding: 28px;
-  max-width: 540px;
-  margin: 35px auto;
+  background: var(--panel);
+  border: 1px solid #354b40;
+  border-radius: 13px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.panel h3 {
+  margin-top: 0;
+  color: var(--green);
+}
+
+.info {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.value {
+  font-size: 21px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.green {
+  color: var(--green);
 }
 
 button {
-  background: #55dd88;
-  color: #102018;
   border: none;
-  padding: 15px 35px;
   border-radius: 7px;
-  font-size: 17px;
+  padding: 12px 19px;
+  background: var(--green);
+  color: #102018;
   font-weight: bold;
   cursor: pointer;
+  transition: 0.2s;
 }
 
 button:hover {
-  background: #83f0aa;
+  background: #8af0ad;
+  transform: translateY(-2px);
+}
+
+button.secondary {
+  background: #34483d;
+  color: white;
+}
+
+button.danger {
+  background: #713b3b;
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+input {
+  background: #101820;
+  border: 1px solid #52675b;
+  border-radius: 7px;
+  color: white;
+  padding: 12px;
+  outline: none;
+  width: 100%;
+  margin: 8px 0;
+}
+
+input:focus {
+  border-color: var(--green);
+}
+
+.player-list {
+  list-style: none;
+  padding: 0;
+}
+
+.player-list li {
+  background: #263a30;
+  padding: 12px;
+  border-radius: 7px;
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.player-name {
+  overflow-wrap: anywhere;
+}
+
+.player-list button {
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.rules p {
+  color: #d0d9d3;
+  padding: 9px 0;
+  border-bottom: 1px solid #35483e;
+}
+
+.join-box {
+  text-align: center;
+  background: linear-gradient(135deg, #1c3829, #1c2a35);
+}
+
+.join-box h2 {
+  font-size: 30px;
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 footer {
   text-align: center;
-  color: #9ba9a3;
-  padding: 30px;
+  padding: 35px 15px;
+  margin-top: 50px;
+  background: #0b1218;
+  color: #87958d;
+  font-size: 13px;
+}
+
+footer span {
+  color: var(--green);
+}
+
+@media(max-width: 600px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    padding-top: 65px;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="logo">⛏ SchoolSMP</div>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#server">Server</a>
+    <a href="#players">Players</a>
+    <a href="#rules">Rules</a>
+    <a href="#about">About</a>
   </nav>
 </header>
 
-<main id="home">
-  <h1>SchoolSMP</h1>
-  <p class="subtitle">Your world. Your adventure.</p>
+<section class="hero" id="home">
+  <div class="tag">MINECRAFT SURVIVAL COMMUNITY</div>
+  <h1>School<span>SMP</span></h1>
+  <p>Your world. Your adventure.</p>
+</section>
 
-  <section class="panel" id="server">
-    <h2>Server Information</h2>
-    <p>Version: Minecraft 26.4</p>
-    <p>Mode: Survival</p>
-    <p>Status: <span style="color:#55dd88;">● Hosted locally</span></p>
-<p>Server version: 26.4</p>
-<p>World: Survival</p>
-    <button onclick="alert('Browser connection is not configured yet!')">
-      JOIN SERVER
-    </button>
+<div class="container">
+
+  <section id="server">
+    <h2 class="section-title">Server Information</h2>
+    <p class="section-description">
+      Everything you need to know about SchoolSMP.
+    </p>
+
+    <div class="grid">
+      <div class="panel">
+        <h3>🎮 Game Version</h3>
+        <div class="value">26.4</div>
+        <p class="info">Minecraft Java Server</p>
+      </div>
+
+      <div class="panel">
+        <h3>🌎 Game Mode</h3>
+        <div class="value">Survival</div>
+        <p class="info">Explore, build and survive.</p>
+      </div>
+
+      <div class="panel">
+        <h3>🖥 Hosting</h3>
+        <div class="value">Personal PC</div>
+        <p class="info">Hosted on a Windows computer.</p>
+      </div>
+
+      <div class="panel">
+        <h3>🟢 Server Status</h3>
+        <div class="value green">Locally Hosted</div>
+        <p class="info">Live availability is not connected yet.</p>
+      </div>
+    </div>
   </section>
-</main>
-  <section class="panel">
-  <h2>📜 Server Rules</h2>
-  <p>1. Be respectful to everyone.</p>
-  <p>2. No cheating or hacking.</p>
-  <p>3. No stealing from other players.</p>
-  <p>4. Don't intentionally ruin builds.</p>
-  <p>5. Have fun and enjoy the server!</p>
-</section>
 
-<section class="panel">
-  <h2>👥 Players</h2>
-  <p>Players online: <span id="player-count">0</span></p>
+  <section class="panel join-box">
+    <h2>Ready to Play?</h2>
+    <p class="info">
+      The browser connection has not been configured yet.
+    </p>
+    <button disabled>JOIN SERVER</button>
+    <p class="notice">
+      Joining will be enabled after a compatible client
+      and permitted connection method are configured.
+    </p>
+  </section>
 
-  <ul id="player-list"></ul>
+  <section id="players">
+    <h2 class="section-title">👥 Player Directory</h2>
+    <p class="section-description">
+      Manage your manually entered player list.
+    </p>
 
-  <input
-    id="player-name"
-    type="text"
-    placeholder="Enter player name"
-    maxlength="16"
-    style="padding:10px; border-radius:6px; border:0; width:65%;"
-  >
+    <div class="panel">
+      <h3>Players</h3>
 
-  <button onclick="addPlayer()">Add Player</button>
-  <button onclick="removePlayer()">Remove Last</button>
-</section>
+      <div class="value">
+        <span id="player-count">0</span> Players Listed
+      </div>
+
+      <input
+        type="text"
+        id="player-input"
+        placeholder="Enter a player name..."
+        maxlength="16"
+      >
+
+      <button onclick="addPlayer()">Add Player</button>
+      <button class="secondary" onclick="clearPlayers()">
+        Clear List
+      </button>
+
+      <ul class="player-list" id="player-list"></ul>
+
+      <p class="notice">
+        This is a manually managed directory, not a live
+        list of players currently connected to Minecraft.
+        Changes are saved in this browser.
+      </p>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2 class="section-title">📜 Server Rules</h2>
+    <p class="section-description">
+      Keep SchoolSMP fun and fair for everyone.
+    </p>
+
+    <div class="panel rules">
+      <p>1. Be respectful to everyone.</p>
+      <p>2. No cheating or hacking.</p>
+      <p>3. No stealing from other players.</p>
+      <p>4. Don't intentionally ruin builds.</p>
+      <p>5. Respect other players' property.</p>
+      <p>6. Have fun and enjoy the server!</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About SchoolSMP</h2>
+
+    <div class="panel">
+      <h3>Our World</h3>
+      <p class="info">
+        SchoolSMP is a survival Minecraft world where
+        players can explore, build, collect resources,
+        and create their own adventures.
+      </p>
+      <p class="info">
+        More server features will be added as development
+        continues.
+      </p>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p><span>⛏ SchoolSMP</span></p>
+  <p>Minecraft Survival Community</p>
+  <p>Website hosted with GitHub Pages.</p>
+</footer>
 
 <script>
 let players = [];
 
+try {
+  players = JSON.parse(
+    localStorage.getItem("schoolsmp_players") || "[]"
+  );
+
+  if (!Array.isArray(players)) players = [];
+} catch {
+  players = [];
+}
+
+function savePlayers() {
+  localStorage.setItem(
+    "schoolsmp_players",
+    JSON.stringify(players)
+  );
+}
+
 function updatePlayers() {
   const list = document.getElementById("player-list");
-  list.innerHTML = "";
+  const count = document.getElementById("player-count");
 
-  players.forEach(name => {
+  list.innerHTML = "";
+  count.textContent = players.length;
+
+  players.forEach((name, index) => {
     const item = document.createElement("li");
-    item.textContent = name;
+
+    const label = document.createElement("span");
+    label.className = "player-name";
+    label.textContent = "👤 " + name;
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Remove";
+    remove.onclick = () => removePlayer(index);
+
+    item.appendChild(label);
+    item.appendChild(remove);
     list.appendChild(item);
   });
-
-  document.getElementById("player-count").textContent =
-    players.length;
 }
 
 function addPlayer() {
-  const input = document.getElementById("player-name");
+  const input = document.getElementById("player-input");
   const name = input.value.trim();
 
-  if (!name || players.includes(name)) return;
+  if (!name) {
+    alert("Enter a player name first.");
+    return;
+  }
+
+  if (players.some(
+    player => player.toLowerCase() === name.toLowerCase()
+  )) {
+    alert("That player is already listed.");
+    return;
+  }
 
   players.push(name);
   input.value = "";
+
+  savePlayers();
   updatePlayers();
 }
 
-function removePlayer() {
-  players.pop();
+function removePlayer(index) {
+  players.splice(index, 1);
+  savePlayers();
   updatePlayers();
 }
+
+function clearPlayers() {
+  if (!confirm("Remove everyone from the player directory?")) {
+    return;
+  }
+
+  players = [];
+  savePlayers();
+  updatePlayers();
+}
+
+document.getElementById("player-input")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") addPlayer();
+  });
 
 updatePlayers();
 </script>
 
-<footer>
-  SchoolSMP · Minecraft Community
-</footer>
 </body>
 </html>
