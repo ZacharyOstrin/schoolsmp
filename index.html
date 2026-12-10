@@ -122,19 +122,61 @@ footer {
   <p>4. Don't intentionally ruin builds.</p>
   <p>5. Have fun and enjoy the server!</p>
 </section>
+
 <section class="panel">
   <h2>👥 Players</h2>
-  <p id="player-count">Players online: Not connected</p>
+  <p>Players online: <span id="player-count">0</span></p>
 
-  <h3>Player List</h3>
-  <ul id="player-list">
-    <li>Player list not connected yet</li>
-  </ul>
+  <ul id="player-list"></ul>
 
-  <p style="color:#9ba9a3;">
-    Automatic player updates will be enabled when the server connection is configured.
-  </p>
+  <input
+    id="player-name"
+    type="text"
+    placeholder="Enter player name"
+    maxlength="16"
+    style="padding:10px; border-radius:6px; border:0; width:65%;"
+  >
+
+  <button onclick="addPlayer()">Add Player</button>
+  <button onclick="removePlayer()">Remove Last</button>
 </section>
+
+<script>
+let players = [];
+
+function updatePlayers() {
+  const list = document.getElementById("player-list");
+  list.innerHTML = "";
+
+  players.forEach(name => {
+    const item = document.createElement("li");
+    item.textContent = name;
+    list.appendChild(item);
+  });
+
+  document.getElementById("player-count").textContent =
+    players.length;
+}
+
+function addPlayer() {
+  const input = document.getElementById("player-name");
+  const name = input.value.trim();
+
+  if (!name || players.includes(name)) return;
+
+  players.push(name);
+  input.value = "";
+  updatePlayers();
+}
+
+function removePlayer() {
+  players.pop();
+  updatePlayers();
+}
+
+updatePlayers();
+</script>
+
 <footer>
   SchoolSMP · Minecraft Community
 </footer>
